@@ -103,14 +103,15 @@
 .yc-anuncio-bolhas circle {
   fill: none;
   stroke: rgba(255,255,255,.22);
-  stroke-width: 1.5;
+  stroke-width: 2.2;
 }
 
 .yc-anuncio-carrinho {
   position: absolute;
   width: 38px;
   height: 38px;
-  color: rgba(255,255,255,.9);
+  color: #6633a0;
+  filter: drop-shadow(0 2px 3px rgba(50,20,80,.18));
 }
 
 .yc-anuncio-carrinho.um {
@@ -123,21 +124,21 @@
   right: 8%;
   width: 25px;
   height: 25px;
-  opacity: .65;
+  opacity: .95;
 }
 
 .yc-anuncio-conteudo {
   position: absolute;
   left: 20px;
   right: 20px;
-  top: 51%;
+  top: 46%;
 }
 
 .yc-anuncio-descricao {
   margin: 0;
   max-width: 100%;
-  font-size: 12px;
-  line-height: 1.5;
+  font-size: 11.5px;
+  line-height: 1.4;
   color: #514263;
 }
 
@@ -152,12 +153,13 @@
   display: flex;
   align-items: center;
   gap: 17px;
-  margin-top: 12px;
+  margin-top: 7px;
+  gap: 12px;
 }
 
 .yc-anuncio-icone {
-  width: 35px;
-  height: 35px;
+  width: 31px;
+  height: 31px;
   display: grid;
   place-items: center;
   color: #7443a9;
@@ -167,15 +169,15 @@
 }
 
 .yc-anuncio-icone svg {
-  width: 21px;
-  height: 21px;
+  width: 19px;
+  height: 19px;
 }
 
 .yc-anuncio-acoes {
   position: absolute;
   left: 20px;
   right: 20px;
-  bottom: 15px;
+  bottom: 13px;
   display: flex;
   justify-content: flex-start;
 }
@@ -227,4 +229,163 @@
   .yc-anuncio-acoes {
     left: 15px;
   }
+}
+
+
+/* ===== AJUSTES NATALINOS NHONGA ===== */
+
+.yc-anuncio-natal {
+  pointer-events: none;
+}
+
+.yc-anuncio-natal .fio {
+  stroke: #f2d58a;
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.yc-anuncio-natal .bola {
+  stroke: #fff;
+  stroke-width: 1.2;
+}
+
+.yc-anuncio-natal .dourada {
+  fill: #e8bd59;
+}
+
+.yc-anuncio-natal .vermelha {
+  fill: #c94c59;
+}
+
+.yc-anuncio-natal .verde {
+  fill: #398c68;
+}
+
+@media (max-width: 350px) {
+  .yc-anuncio {
+    min-height: 310px;
+    aspect-ratio: auto;
+  }
+
+  .yc-anuncio-conteudo {
+    top: 44%;
+  }
+
+  .yc-anuncio-descricao {
+    font-size: 11px;
+  }
+
+  .yc-anuncio-icones {
+    gap: 9px;
+  }
+}
+
+/* ===== EXPERIÊNCIA NATALÍCIA NHONGA ===== */
+
+.yc-anuncio {
+  background-color: #080808;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(0,0,0,.28),
+      rgba(0,0,0,.48) 40%,
+      rgba(0,0,0,.78)
+    ),
+    url("imagens/natal-nhonga.jpg");
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(255,255,255,.45);
+  box-shadow:
+    0 0 25px rgba(255,215,120,.16),
+    0 24px 80px rgba(0,0,0,.5);
+}
+
+.yc-anuncio::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(255,220,130,.25), transparent 20%),
+    radial-gradient(circle at 90% 25%, rgba(255,50,75,.18), transparent 23%),
+    radial-gradient(circle at 80% 85%, rgba(40,180,110,.16), transparent 25%);
+}
+
+.yc-anuncio-topo {
+  text-shadow: 0 2px 10px rgba(0,0,0,.8);
+}
+
+.yc-anuncio-titulo {
+  color: #fff;
+  text-shadow:
+    0 0 8px rgba(255,255,255,.55),
+    0 0 18px rgba(255,215,120,.35);
+}
+
+.yc-anuncio-conteudo {
+  padding: 11px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 13px;
+  background: rgba(8,8,12,.66);
+  box-shadow: 0 8px 25px rgba(0,0,0,.2);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+
+.yc-anuncio-descricao {
+  color: #fff;
+  text-shadow: 0 1px 4px #000;
+}
+
+.yc-anuncio-destaque {
+  margin-top: 9px;
+  padding: 9px;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 9px;
+  background: linear-gradient(
+    110deg,
+    rgba(190,35,55,.35),
+    rgba(190,145,40,.32),
+    rgba(35,145,90,.35),
+    rgba(105,65,190,.35)
+  );
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 800;
+  text-align: center;
+  text-shadow: 0 1px 5px rgba(0,0,0,.8);
+  box-shadow: inset 0 1px 12px rgba(255,255,255,.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.yc-anuncio-icone {
+  color: #fff;
+  background: rgba(255,255,255,.15);
+  border-color: rgba(255,255,255,.3);
+}
+
+.yc-anuncio-carrinho {
+  color: #f5d58b;
+}
+
+.yc-anuncio-natal .bola {
+  filter: drop-shadow(0 0 5px rgba(255,255,255,.65));
+}
+
+.yc-anuncio-afiliar {
+  box-shadow: 0 3px 15px rgba(22,138,72,.35);
+}
+
+@media (max-width: 350px) {
+  .yc-anuncio-conteudo {
+    padding: 8px;
+  }
+}
+
+/* Botão Afiliar-se no lado direito */
+.yc-anuncio-acoes {
+  justify-content: flex-end;
 }

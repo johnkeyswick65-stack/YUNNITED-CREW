@@ -46,6 +46,15 @@
           <circle cx="15" cy="83" r="10"/>
           <circle cx="65" cy="95" r="7"/>
         </g>
+
+        <g class="yc-anuncio-natal">
+          <path class="fio" d="M275 0 V31 M325 0 V20 M365 0 V36"/>
+          <circle class="bola dourada" cx="275" cy="39" r="8"/>
+          <circle class="bola vermelha" cx="325" cy="27" r="7"/>
+          <circle class="bola verde" cx="365" cy="44" r="9"/>
+          <path d="M271 30h8 M321 19h8 M360 35h10"
+                stroke="#f2d58a" stroke-width="2" fill="none"/>
+        </g>
       </svg>
 
       <button class="yc-anuncio-fechar"
@@ -86,7 +95,7 @@
         </p>
 
         <div class="yc-anuncio-destaque">
-          Faça parte da nossa rede de vendedores.
+          Que o Natal traga felicidade, união, esperança e novas oportunidades!
         </div>
 
         <div class="yc-anuncio-icones" aria-hidden="true">

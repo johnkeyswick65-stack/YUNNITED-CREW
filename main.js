@@ -67,7 +67,7 @@ async function carregarProdutosDaAPI() {
     const data = await response.json();
     if (!data.success || !Array.isArray(data.items)) return;
 
-    const produtosAPI = data.items.map(p => ({
+    const produtosAPI = data.items.map((p, index) => ({
       id: p._id || p.id,
       nome: p.name,
       categoria: paraSlug(p.category),
@@ -76,7 +76,9 @@ async function carregarProdutosDaAPI() {
       imagem: p.image ? (p.image.startsWith("http") ? p.image : "https://yunnited-crew-backend.onrender.com" + p.image) : "",
       popular: Boolean(p.popular),
       badge: p.badge || '', icone: p.icone || '', svg: p.svg || '',
-      whatsappConfig: p.whatsappConfig || null
+      whatsappConfig: p.whatsappConfig || null,
+      criadoEm: p.createdAt || p.created_at || null,
+      ordemAPI: index
     }));
 
     const idsAPI = new Set(produtosAPI.map(p => String(p.id)));
@@ -114,6 +116,64 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Renderizar linhas por categoria na página inicial
   document.querySelectorAll('[data-row]').forEach(grid => {
     const cat = grid.getAttribute('data-row');
+
+    // Faixa independente das novidades
+    let faixa = grid.previousElementSibling;
+
+    if (!faixa || !faixa.classList.contains('category-newest')) {
+      faixa = document.createElement('div');
+      faixa.className = 'category-newest';
+      faixa.innerHTML = `
+        <div class="category-newest__heading">Novidades</div>
+        <div class="category-newest-grid"></div>
+      `;
+      grid.parentNode.insertBefore(faixa, grid);
+    }
+
+    const novidades = PRODUTOS
+      .map((produto, posicao) => ({ produto, posicao }))
+      .filter(item => item.produto.categoria === cat)
+      .sort((a, b) => {
+        const dataA = Date.parse(a.produto.criadoEm || '') || 0;
+        const dataB = Date.parse(b.produto.criadoEm || '') || 0;
+
+        if (dataA !== dataB) return dataB - dataA;
+
+        const ordemA = a.produto.ordemAPI;
+        const ordemB = b.produto.ordemAPI;
+
+        if (ordemA !== undefined && ordemB !== undefined) {
+          return ordemA - ordemB;
+        }
+
+        return a.posicao - b.posicao;
+      })
+      .slice(0, 3);
+
+    const novidadesGrid = faixa.querySelector('.category-newest-grid');
+
+    novidadesGrid.innerHTML = novidades.map(({ produto }) =>
+      criarCardProduto(produto).replace(
+        'class="product-card"',
+        'class="product-card product-card--newest"'
+      )
+    ).join('');
+
+    // Subtítulo da grelha principal
+    let tituloDestaques = grid.previousElementSibling;
+
+    if (
+      !tituloDestaques ||
+      !tituloDestaques.classList.contains('category-newest__heading') ||
+      tituloDestaques.textContent.trim() !== 'Destaques'
+    ) {
+      tituloDestaques = document.createElement('div');
+      tituloDestaques.className = 'category-newest__heading';
+      tituloDestaques.textContent = 'Destaques';
+      grid.parentNode.insertBefore(tituloDestaques, grid);
+    }
+
+    // Grelha original: permanece independente
     const itens = PRODUTOS.filter(p => p.categoria === cat).slice(0, 4);
     grid.innerHTML = itens.map(p => criarCardProduto(p)).join('');
   });
@@ -166,8 +226,67 @@ function renderizarCategoria() {
   }
 }
 
+
+/* ===== FORMATAÇÃO DE PREÇOS E DESCRIÇÕES ===== */
+
+function formatarPrecoProduto(valor) {
+  const numero = Number(valor) || 0;
+
+  if (numero === 0) return 'Grátis';
+
+  if (numero >= 1000) {
+    const compacto = (numero / 1000).toLocaleString('pt-MZ', {
+      maximumFractionDigits: 2
+    });
+    return compacto + 'K MT';
+  }
+
+  return numero.toFixed(2).replace('.', ',') + ' MT';
+}
+
+function htmlDescricaoProduto(texto) {
+  const completo = String(texto || '');
+  const escape = valor => escapeHtml(valor);
+
+  if (completo.length <= 30) {
+    return escape(completo);
+  }
+
+  const curto = completo.slice(0, 30).trimEnd() + '...';
+
+  return `
+    <span class="yc-desc-expandivel">
+      <span class="yc-desc-texto">${escape(curto)}</span>
+      <button type="button"
+        class="yc-desc-toggle"
+        data-curto="${escape(curto)}"
+        data-completo="${escape(completo)}"
+        aria-expanded="false">Ver mais</button>
+    </span>
+  `;
+}
+
+document.addEventListener('click', evento => {
+  const botao = evento.target.closest('.yc-desc-toggle');
+  if (!botao) return;
+
+  const expandido = botao.getAttribute('aria-expanded') === 'true';
+  const texto = botao.parentElement.querySelector('.yc-desc-texto');
+
+  if (!texto) return;
+
+  texto.textContent = expandido
+    ? botao.dataset.curto
+    : botao.dataset.completo;
+
+  botao.textContent = expandido ? 'Ver mais' : 'Ver menos';
+  botao.setAttribute('aria-expanded', String(!expandido));
+});
+
+/* ===== FIM ===== */
+
 function criarCardProduto(p) {
-  const preco = p.preco === 0 ? 'Grátis' : `${p.preco.toFixed(2).replace('.', ',')} MT`;
+  const preco = formatarPrecoProduto(p.preco);
   const badge = p.badge ? `<span class="product-card__badge">${escapeHtml(p.badge)}</span>` : '';
   const msg = encodeURIComponent(`Olá YUNNITED CREW! Tenho interesse em: ${escapeHtml(p.nome)} (${escapeHtml(preco)}).`);
 
@@ -231,7 +350,7 @@ function criarCardProduto(p) {
       ${visual}
 
       <h3 class="product-card__name">${escapeHtml(p.nome)}</h3>
-      <p class="product-card__desc">${escapeHtml(p.desc)}</p>
+      <p class="product-card__desc">${htmlDescricaoProduto(p.desc)}</p>
 
       <div class="product-card__footer">
         <span class="product-card__price">${escapeHtml(preco)}</span>
@@ -562,7 +681,7 @@ function abrirModalProdutoCompartilhado(p) {
   const modalExistente = document.getElementById('sharedProductModal');
   if (modalExistente) modalExistente.remove();
 
-  const preco = p.preco === 0 ? 'Grátis' : p.preco.toFixed(2).replace('.', ',') + ' MT';
+  const preco = formatarPrecoProduto(p.preco);
   const msg = encodeURIComponent('Olá YUNNITED CREW! Tenho interesse em: ' + p.nome + ' (' + preco + ').');
   const imagem = p.imagem
     ? '<img src="' + p.imagem + '" alt="' + p.nome + '" loading="lazy">'
@@ -603,7 +722,7 @@ function abrirModalProdutoCompartilhado(p) {
         <div class="shared-product__body">
           <span class="shared-product__cat">${escapeHtml(p.categoria)}</span>
           <h2 class="shared-product__name">${escapeHtml(p.nome)}</h2>
-          <p class="shared-product__desc">${p.desc || ''}</p>
+          <p class="shared-product__desc">${htmlDescricaoProduto(p.desc)}</p>
           <div class="shared-product__price">${escapeHtml(preco)}</div>
 
           <div class="shared-product__actions">
@@ -970,7 +1089,7 @@ function iniciarHeroStories() {
 
   stage.innerHTML = stories.map((s, i) => {
     const p = s.produto;
-    const preco = p.preco === 0 ? 'Grátis' : `${p.preco.toFixed(2).replace('.', ',')} MT`;
+    const preco = formatarPrecoProduto(p.preco);
     const media = s.imagem
       ? `<img src="${escapeHtml(p.imagem)}" alt="${escapeHtml(p.nome)}" loading="lazy">`
       : `<span class="material-symbols-outlined">${escapeHtml(s.icon)}</span>`;
@@ -980,7 +1099,7 @@ function iniciarHeroStories() {
         <div class="hero-story__info">
           <span class="hero-story__tag">${escapeHtml(s.label)}</span>
           <h3>${escapeHtml(p.nome)}</h3>
-          <p>${p.desc || ''}</p>
+          <p>${htmlDescricaoProduto(p.desc)}</p>
         </div>
         <div class="hero-story__footer">
           <span class="hero-story__price">${escapeHtml(preco)}</span>
@@ -1065,8 +1184,8 @@ function inicializarCarrossel(idGrid) {
 
   let timer = null;
   let pauseUntil = 0;
-  const INTERVALO = 2000;
-  const PAUSA_MANUAL = 9000;
+  const INTERVALO = 4000;
+  const PAUSA_MANUAL = 3000;
   let dotsCache = [];
 
   // Criar container de dots dinamicamente se não existir
@@ -1129,13 +1248,17 @@ function inicializarCarrossel(idGrid) {
   }
 
   grid.addEventListener('scroll', () => {
-    pauseUntil = Date.now() + PAUSA_MANUAL;
     if (window['_rafFoco_' + idGrid]) cancelAnimationFrame(window['_rafFoco_' + idGrid]);
     window['_rafFoco_' + idGrid] = requestAnimationFrame(atualizarFoco);
   }, { passive: true });
 
-  grid.addEventListener('touchstart', () => { pauseUntil = Date.now() + PAUSA_MANUAL; }, { passive: true });
-  grid.addEventListener('mousedown', () => { pauseUntil = Date.now() + PAUSA_MANUAL; });
+  const pausarPorInteracao = () => {
+    pauseUntil = Date.now() + PAUSA_MANUAL;
+  };
+
+  grid.addEventListener('touchstart', pausarPorInteracao, { passive: true });
+  grid.addEventListener('mousedown', pausarPorInteracao);
+  grid.addEventListener('wheel', pausarPorInteracao, { passive: true });
 
   function proximoSlide() {
     if (Date.now() < pauseUntil || document.hidden) return;
@@ -1477,7 +1600,7 @@ function iniciarSearchOverlay() {
             </div>
             <div class="search-result-info">
               <h4>${escapeHtml(p.nome)}</h4>
-              <span>${p.preco === 0 ? 'Grátis' : p.preco.toFixed(2).replace('.', ',') + ' MT'}</span>
+              <span>${formatarPrecoProduto(p.preco)}</span>
             </div>
           </a>
         `).join('')}
