@@ -51,6 +51,15 @@ function mostrarSkeletons() {
   });
 }
 
+function numeroWhatsAppProduto(p) {
+  const config = p && p.whatsappConfig;
+  if (config && config.mode === 'custom') {
+    const phone = String(config.phone || '').replace(/\D/g, '');
+    if (phone.length >= 8 && phone.length <= 15) return phone;
+  }
+  return '258856178099';
+}
+
 async function carregarProdutosDaAPI() {
   try {
     const response = await fetch('https://yunnited-crew-backend.pages.dev/api/products');
@@ -66,7 +75,8 @@ async function carregarProdutosDaAPI() {
       desc: p.description || '',
       imagem: p.image ? (p.image.startsWith("http") ? p.image : "https://yunnited-crew-backend.onrender.com" + p.image) : "",
       popular: Boolean(p.popular),
-      badge: p.badge || '', icone: p.icone || '', svg: p.svg || ''
+      badge: p.badge || '', icone: p.icone || '', svg: p.svg || '',
+      whatsappConfig: p.whatsappConfig || null
     }));
 
     const idsAPI = new Set(produtosAPI.map(p => String(p.id)));
@@ -227,7 +237,7 @@ function criarCardProduto(p) {
         <span class="product-card__price">${escapeHtml(preco)}</span>
 
         <a class="btn btn--wa btn--sm"
-           href="https://wa.me/258856178099?text=${escapeHtml(msg)}"
+           href="https://wa.me/${escapeHtml(numeroWhatsAppProduto(p))}?text=${escapeHtml(msg)}"
            target="_blank"
            rel="noopener">
           <span class="material-symbols-outlined">shopping_cart</span>Comprar
@@ -597,7 +607,7 @@ function abrirModalProdutoCompartilhado(p) {
           <div class="shared-product__price">${escapeHtml(preco)}</div>
 
           <div class="shared-product__actions">
-            <a class="shared-product__buy" href="https://wa.me/258856178099?text=${escapeHtml(msg)}" target="_blank" rel="noopener">
+            <a class="shared-product__buy" href="https://wa.me/${escapeHtml(numeroWhatsAppProduto(p))}?text=${escapeHtml(msg)}" target="_blank" rel="noopener">
               <span class="material-symbols-outlined">shopping_cart</span> Comprar no WhatsApp
             </a>
             <div class="shared-product__sub-actions">
