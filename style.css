@@ -1113,7 +1113,7 @@ body[data-category="world-library"] .product-card {
       rgba(0,0,0,.58) 72%,
       rgba(0,0,0,.95) 100%
     ),
-    url("./imagens/hero-mocambique.jpeg");
+    url("./imagens/natal-nhonga.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -7063,4 +7063,349 @@ a.btn--header svg {
 html body a.fab {
   position: fixed !important;
   z-index: 2147483001 !important;
+}
+
+/* ===== DESCRIÇÕES EXPANSÍVEIS DOS PRODUTOS ===== */
+
+.yc-desc-expandivel {
+  display: inline;
+  overflow-wrap: anywhere;
+}
+
+.yc-desc-toggle {
+  display: inline;
+  margin-left: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #7135ad;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.yc-desc-toggle:hover {
+  text-decoration: underline;
+}
+
+
+/* ===== NOVIDADES POR CATEGORIA ===== */
+
+.category-newest {
+  width: 100%;
+  margin: 0 0 16px;
+}
+
+.category-newest__heading {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.category-newest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.category-newest-grid .product-card--newest {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 4 / 5;
+  min-height: 150px;
+  padding: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+  border-radius: 13px !important;
+}
+
+.category-newest-grid .product-card--newest .product-card__image {
+  flex: 1 1 42%;
+  min-height: 0;
+  height: auto;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9px;
+}
+
+.category-newest-grid .product-card--newest .product-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.category-newest-grid .product-card--newest .product-card__name {
+  font-size: 11px;
+  line-height: 1.2;
+  margin: 2px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.category-newest-grid .product-card--newest .product-card__desc {
+  display: none !important;
+}
+
+.category-newest-grid .product-card--newest .product-card__footer {
+  margin-top: auto;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+
+.category-newest-grid .product-card--newest .product-card__price {
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.category-newest-grid .product-card--newest .btn {
+  font-size: 9px;
+  padding: 5px;
+  min-width: 0;
+}
+
+@media (max-width: 360px) {
+  .category-newest-grid {
+    gap: 6px;
+  }
+
+  .category-newest-grid .product-card--newest {
+    padding: 5px;
+  }
+}
+
+/* ===== ESTABILIDADE DURANTE A ROLAGEM ===== */
+
+/* Preserva os fundos, mas elimina desfoques pesados nos cartões e secções. */
+.product-card,
+.skeleton-card,
+.section,
+.ads-carousel__stage,
+.shared-product__card {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Evita filtros de desfoque nos cartões durante animações e rolagem. */
+#popularGrid > .product-card,
+#categoryGrid > .product-card {
+  filter: none !important;
+  will-change: auto !important;
+}
+
+/* Ajuste dos elementos internos dos cartões de novidades */
+.category-newest-grid .product-card--newest .product-image-like,
+.category-newest-grid .product-card--newest .product-image-share {
+  width: 23px !important;
+  height: 23px !important;
+  min-width: 23px !important;
+  min-height: 23px !important;
+  padding: 4px !important;
+  border-radius: 50% !important;
+}
+
+.category-newest-grid .product-card--newest .product-image-like svg,
+.category-newest-grid .product-card--newest .product-image-share svg {
+  width: 13px !important;
+  height: 13px !important;
+}
+
+.category-newest-grid .product-card--newest .product-card__badge {
+  font-size: 8px !important;
+  line-height: 1.1 !important;
+  padding: 3px 5px !important;
+  max-width: 65%;
+  border-radius: 5px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.category-newest-grid .product-card--newest .product-image-like {
+  top: 5px !important;
+  left: 5px !important;
+}
+
+.category-newest-grid .product-card--newest .product-image-share {
+  top: 5px !important;
+  right: 5px !important;
+}
+
+/* Reduzir apenas os cartões dos carrosséis */
+#popularGrid > .product-card,
+#categoryGrid > .product-card {
+  width: 180px !important;
+  min-width: 180px !important;
+  max-width: 180px !important;
+}
+
+/* Manter o primeiro e último cartão centralizados */
+#popularGrid,
+#categoryGrid {
+  padding-left: calc(50vw - 90px) !important;
+  padding-right: calc(50vw - 90px) !important;
+  scroll-padding-left: calc(50vw - 90px) !important;
+  scroll-padding-right: calc(50vw - 90px) !important;
+}
+
+/* HOLIDAYS IN DECEMBER — DECORAÇÃO FINAL */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-image:
+    radial-gradient(ellipse at center,
+      rgba(0,0,0,.02) 20%,
+      rgba(0,0,0,.10) 65%,
+      rgba(0,0,0,.27) 100%),
+    url("./imagens/natal-nhonga.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Brilhos suaves nos quatro cantos */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -15px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(255,65,125,.40), transparent 32%),
+    radial-gradient(ellipse at 100% 0%, rgba(75,160,255,.40), transparent 32%),
+    radial-gradient(ellipse at 0% 100%, rgba(175,80,255,.37), transparent 32%),
+    radial-gradient(ellipse at 100% 100%, rgba(65,235,165,.38), transparent 32%);
+  filter: blur(13px);
+}
+
+/* Quatro bolas circulares no canto SUPERIOR DIREITO */
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 12px;
+  left: auto;
+  width: 160px;
+  height: 115px;
+  z-index: 3;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(#e8d5b5,#e8d5b5),
+    linear-gradient(#e8d5b5,#e8d5b5),
+    linear-gradient(#e8d5b5,#e8d5b5),
+    linear-gradient(#e8d5b5,#e8d5b5),
+
+    radial-gradient(circle at 32% 27%,
+      #fff 0%, #ffd6df 12%, #e83d70 32%,
+      #a71946 44%, #65132c 48%, transparent 52%),
+
+    radial-gradient(circle at 32% 27%,
+      #fff 0%, #d9f2ff 12%, #45b5ed 32%,
+      #176caa 44%, #123d62 48%, transparent 52%),
+
+    radial-gradient(circle at 32% 27%,
+      #fff 0%, #f4e0ff 12%, #b77be8 32%,
+      #7540a5 44%, #462568 48%, transparent 52%),
+
+    radial-gradient(circle at 32% 27%,
+      #fff 0%, #e0ffe8 12%, #58cf86 32%,
+      #27834e 44%, #174b30 48%, transparent 52%);
+
+  background-size:
+    1px 45px, 1px 58px, 1px 42px, 1px 65px,
+    36px 36px, 36px 36px, 36px 36px, 36px 36px;
+
+  background-position:
+    17px 0, 59px 0, 101px 0, 143px 0,
+    0 44px, 42px 57px, 84px 41px, 126px 64px;
+
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 3px 5px rgba(255,255,255,.3));
+}
+
+/* Título multicolorido sem caixa de fundo */
+.hero__text h1 {
+  background: linear-gradient(
+    100deg, #fff 0%, #b9eaff 20%, #e5c5ff 42%,
+    #ffd4e2 62%, #ffe8ad 82%, #fff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 10px rgba(220,225,255,.2);
+  filter: drop-shadow(0 1px 2px rgba(255,255,255,.22));
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 600px) {
+  .hero::after {
+    transform: scale(.82);
+    transform-origin: top right;
+  }
+}
+
+
+/* CORREÇÃO FINAL — QUATRO ESFERAS NO CANTO SUPERIOR DIREITO */
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 12px;
+  left: auto;
+  width: 156px;
+  height: 112px;
+  z-index: 5;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(#e8d5b5,#e8d5b5),
+    linear-gradient(#e8d5b5,#e8d5b5),
+    linear-gradient(#e8d5b5,#e8d5b5),
+    linear-gradient(#e8d5b5,#e8d5b5),
+
+    radial-gradient(circle at 30% 28%, #fff 0 2px, rgba(255,255,255,.45) 3px, transparent 8px),
+    radial-gradient(circle at 30% 28%, #fff 0 2px, rgba(255,255,255,.45) 3px, transparent 8px),
+    radial-gradient(circle at 30% 28%, #fff 0 2px, rgba(255,255,255,.45) 3px, transparent 8px),
+    radial-gradient(circle at 30% 28%, #fff 0 2px, rgba(255,255,255,.45) 3px, transparent 8px),
+
+    radial-gradient(circle, #e83d70 0 44%, #a71946 46% 49%, transparent 52%),
+    radial-gradient(circle, #45b5ed 0 44%, #176caa 46% 49%, transparent 52%),
+    radial-gradient(circle, #b77be8 0 44%, #7540a5 46% 49%, transparent 52%),
+    radial-gradient(circle, #58cf86 0 44%, #27834e 46% 49%, transparent 52%);
+
+  background-size:
+    1px 44px, 1px 57px, 1px 40px, 1px 64px,
+    34px 34px, 34px 34px, 34px 34px, 34px 34px,
+    34px 34px, 34px 34px, 34px 34px, 34px 34px;
+
+  background-position:
+    16px 0, 56px 0, 96px 0, 136px 0,
+    0 42px, 40px 55px, 80px 38px, 120px 62px,
+    0 42px, 40px 55px, 80px 38px, 120px 62px;
+
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 3px 5px rgba(255,255,255,.3));
+}
+
+@media (max-width: 600px) {
+  .hero::after {
+    right: 8px;
+    left: auto;
+    transform: scale(.82);
+    transform-origin: top right;
+  }
 }
